@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reportes EcoRuta - ADSO SENA</title>
+  <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="badge-sena">SENA - ADSO</div>
+      <h1>Reportes EcoRuta</h1>
+      <p class="subtitle">Ayúdanos a mantener nuestras rutas limpias y seguras</p>
+    </header>
+
+    <section class="form-card">
+      <form id="formularioEcoRuta" novalidate>
+
+        <!-- Nombre completo -->
+        <div class="form-group">
+          <label for="nombre">Nombre Completo</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Ej. Juan Pérez" required autocomplete="name">
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email">Correo Electrónico de Contacto</label>
+          <input type="email" id="email" name="email" placeholder="juan@correo.com" required autocomplete="email">
+        </div>
+
+        <!-- Dirección SIMO (grid) -->
+        <div class="form-group">
+          <label>Dirección Exacta del Reporte</label>
+          <div class="direccion-grid">
+            <!-- Tipo de vía - dropdown custom -->
+            <div class="dropdown" id="dropdownTipoVia">
+              <button type="button" class="dropdown-btn" id="dropdownBtnTipoVia" aria-haspopup="listbox" aria-expanded="false">
+                <span class="dropdown-text" id="dropdownTextTipoVia">Vía...</span>
+                <svg class="dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <ul class="dropdown-menu" id="dropdownMenuTipoVia" role="listbox" aria-label="Seleccionar tipo de vía" hidden>
+                <li class="dropdown-item" role="option" data-value="Calle" aria-selected="false">Calle (Cl.)</li>
+                <li class="dropdown-item" role="option" data-value="Carrera" aria-selected="false">Carrera (Cra.)</li>
+                <li class="dropdown-item" role="option" data-value="Diagonal" aria-selected="false">Diagonal (Diag.)</li>
+                <li class="dropdown-item" role="option" data-value="Manzana" aria-selected="false">Manzana (Mz.)</li>
+                <li class="dropdown-item" role="option" data-value="Transversal" aria-selected="false">Transversal (Tv.)</li>
+                <li class="dropdown-item" role="option" data-value="Avenida" aria-selected="false">Avenida (Av.)</li>
+                <li class="dropdown-item" role="option" data-value="Avenida Calle" aria-selected="false">Av. Calle</li>
+                <li class="dropdown-item" role="option" data-value="Avenida Carrera" aria-selected="false">Av. Carrera</li>
+              </ul>
+              <input type="hidden" id="tipo_via" name="tipo_via" value="" required>
+            </div>
+
+            <!-- Número vía -->
+            <input type="text" id="num_via" name="numero_via" placeholder="14" required inputmode="numeric" pattern="[0-9]*">
+
+            <span class="separador">#</span>
+
+            <!-- Número cruce -->
+            <input type="text" id="num_cruce" name="numero_cruce" placeholder="22" required inputmode="numeric" pattern="[0-9]*">
+
+            <span class="separador">-</span>
+
+            <!-- Número placa -->
+            <input type="text" id="num_placa" name="numero_placa" placeholder="10" required inputmode="numeric" pattern="[0-9]*">
+          </div>
+        </div>
+
+        <!-- Barrio y complemento -->
+        <div class="form-group">
+          <label for="complemento">Barrio y Detalles de Ubicación</label>
+          <input type="text" id="complemento" name="barrio_complemento" placeholder="Ej: Barrio Centro, frente al parque..." required>
+        </div>
+
+        <!-- Dos columnas: Tipo problema + Detalle -->
+        <div class="two-columns">
+          <div class="form-group">
+            <label for="tipo_problema">Clasificación del Problema</label>
+            <div class="dropdown" id="dropdownTipoProblema">
+              <button type="button" class="dropdown-btn" id="dropdownBtnTipoProblema" aria-haspopup="listbox" aria-expanded="false">
+                <span class="dropdown-text" id="dropdownTextTipoProblema">¿Qué reportas?</span>
+                <svg class="dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <ul class="dropdown-menu" id="dropdownMenuTipoProblema" role="listbox" aria-label="Seleccionar tipo de problema" hidden>
+                <li class="dropdown-item" role="option" data-value="ambiental" aria-selected="false">Alerta Ambiental</li>
+                <li class="dropdown-item" role="option" data-value="infraestructura" aria-selected="false">Problema en la Vía</li>
+                <li class="dropdown-item" role="option" data-value="software" aria-selected="false">Fallo en la App EcoRuta</li>
+              </ul>
+              <input type="hidden" id="tipo_problema" name="tipo_problema" value="" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="detalle_problema">Detalle Específico</label>
+            <div class="dropdown" id="dropdownDetalleProblema">
+              <button type="button" class="dropdown-btn" id="dropdownBtnDetalleProblema" aria-haspopup="listbox" aria-expanded="false" disabled>
+                <span class="dropdown-text" id="dropdownTextDetalleProblema">Primero selecciona el problema</span>
+                <svg class="dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <ul class="dropdown-menu" id="dropdownMenuDetalleProblema" role="listbox" aria-label="Seleccionar detalle del problema" hidden>
+                <!-- Se puebla dinámicamente via JS -->
+              </ul>
+              <input type="hidden" id="detalle_problema" name="detalle_problema" value="" required disabled>
+            </div>
+          </div>
+        </div>
+
+        <!-- Descripción / Sugerencias -->
+        <div class="form-group">
+          <label for="sugerencias">Descripción adicional o Sugerencias</label>
+          <textarea id="sugerencias" name="sugerencias" placeholder="Describe brevemente la situación..." maxlength="300" rows="3" required></textarea>
+          <div class="char-counter"><span id="contador">0</span>/300 caracteres</div>
+        </div>
+
+        <!-- Botón enviar -->
+        <button type="submit" class="btn-submit" id="btnEnviar">
+          <span class="btn-text">Enviar Reporte</span>
+          <span class="btn-loader" hidden>Enviando...</span>
+        </button>
+
+      </form>
+
+      <!-- Mensaje de sistema (éxito/error) -->
+      <div id="mensajeSistema" class="system-message hidden" aria-live="polite"></div>
+
+    </section>
+  </div>
+
+  <!-- Modal de éxito - Pantalla completa -->
+  <div class="success-modal hidden" id="modalExito" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+    <div class="success-modal__particles" aria-hidden="true"></div>
+    <div class="success-modal__content">
+      <div class="success-modal__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h2 class="success-modal__title" id="modalTitulo">¡Gracias por tu Reporte!</h2>
+      <p class="success-modal__message">Sigue ayudándonos a mejorar</p>
+      <p class="success-modal__message" style="color: var(--neon-green); font-weight: 600; margin-top: 0.5rem;">¡Conectando tecnología para un futuro verde!</p>
+      <button type="button" class="success-modal__btn" id="btnCerrarModal">Volver al formulario</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
